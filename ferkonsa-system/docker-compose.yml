@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  auth-service:
+    build: ./auth-service
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./auth-service/.env
+    volumes:
+      - ./auth-service:/app
+    restart: always
+
+  logistics-service:
+    build: ./logistics-service
+    ports:
+      - "3003:3003"
+    env_file:
+      - ./logistics-service/.env
+    volumes:
+      - ./logistics-service:/app
+    restart: always
+  
+  user-service:
+    build: ./user-service
+    ports:
+      - "3002:3002"
+    env_file:
+      - ./user-service/.env
+    volumes:
+      - ./user-service:/app
+    restart: always
+
+  order-service:
+    build: ./order-service
+    ports:
+      - "3004:3004"
+    env_file:
+      - ./order-service/.env
+    volumes:
+      - ./order-service:/app
+    restart: always
+
+  report-service:
+    build: ./report-service
+    ports:
+      - "3005:3005"
+    env_file:
+      - ./report-service/.env
+    volumes:
+      - ./report-service:/app
+    restart: always
+
